@@ -2,20 +2,33 @@ import {useEffect, useState} from 'react';
 
 const empty = {roomId: '1', owner: 'Nam', title: '', date: '2026-12-16', startTime: '09:00', endTime: '10:00'};
 
-export default function BookingForm() {
+export default function BookingForm({initialRoomId}) {
   const [rooms, setRooms] = useState([]);
-  const [form, setForm] = useState(empty);
+  const [form, setForm] = useState(() => ({
+    ...empty,
+    roomId: initialRoomId ? String(initialRoomId) : empty.roomId,
+  }));
   const [message, setMessage] = useState('');
 
   useEffect(() => {
     fetch('/api/rooms').then((response) => response.json()).then(setRooms);
   }, []);
 
+  useEffect(() => {
+    if (initialRoomId) {
+      setForm((prev) => ({...prev, roomId: String(initialRoomId)}));
+    }
+  }, [initialRoomId]);
+
   const field = (name) => ({value: form[name], onChange: (event) => setForm({...form, [name]: event.target.value})});
 
   const submit = async (event) => {
     event.preventDefault();
-    const response = await fetch('/api/bookings', {method: 'POST', body: JSON.stringify(form)});
+    const response = await fetch('/api/bookings', {
+      method: 'POST',
+      headers: {'content-type': 'application/json'},
+      body: JSON.stringify({...form, roomId: Number(form.roomId)}),
+    });
     const result = await response.json();
     setMessage(response.ok ? 'Đã đặt phòng' : result.error);
   };
@@ -27,8 +40,8 @@ export default function BookingForm() {
       <label>Ngày <input type="date" {...field('date')} /></label>
       <label>Từ <input type="time" {...field('startTime')} /></label>
       <label>Đến <input type="time" {...field('endTime')} /></label>
-      <button>Đặt phòng</button>
-      <p>{message}</p>
+      <button type="submit" className="btn-primary">Đặt phòng</button>
+      {message && <p className="status-text">{message}</p>}
     </form>
   );
 }

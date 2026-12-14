@@ -1,2 +1,112 @@
-body { font-family: system-ui, sans-serif; margin: 24px; }
-label { display: block; margin-bottom: 8px; }
+:root {
+  --primary: #b3121b;
+  --primary-hover: #910e15;
+  --border: #e2e4e9;
+  --text: #1f2328;
+  --muted: #59636e;
+  --bg: #f6f8fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-container { max-width: 860px; margin: 0 auto; }
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 { margin: 0; font-size: 1.5rem; }
+
+.app-nav { display: flex; gap: 8px; }
+
+button {
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.nav-btn { background: #ffffff; color: var(--text); border-color: var(--border); }
+
+.nav-btn.active,
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.nav-btn.active:hover,
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary { background: #ffffff; color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { background: #f0f2f5; }
+
+form {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+label { display: block; margin-bottom: 12px; font-weight: 500; }
+
+input, select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.rooms-subtitle { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.room-card,
+.booking-card,
+.empty-state {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.room-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.room-name, .booking-title { margin: 0 0 6px; font-size: 1.05rem; }
+.room-capacity, .booking-room, .booking-time { margin: 2px 0; color: var(--muted); font-size: 0.92rem; }
+.room-book-btn { width: 100%; }
+
+.booking-list { display: flex; flex-direction: column; gap: 12px; }
+.booking-card-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.booking-actions { display: flex; gap: 8px; }
+
+.empty-state { padding: 28px 20px; text-align: center; }
+.empty-state p { margin: 0 0 14px; color: var(--muted); }
+.error-text { color: var(--primary); margin: 0 0 12px; }
+.status-text { color: var(--muted); }
